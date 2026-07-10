@@ -11,6 +11,10 @@ const routes: RouteRecordRaw[] = [
     path: "/",
     component: HomeView,
   },
+  {
+    path: "/sso",
+    component: () => import("@views/auth/SSOView.vue"),
+  },
 ];
 
 export const router = createRouter({
