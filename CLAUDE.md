@@ -16,33 +16,15 @@ There are no test or lint scripts configured yet. Type-checking is part of the b
 
 This is a **Vue 3 SPA** (Single Page Application) built with Vite and TypeScript. It uses **Element Plus** as the UI component library and **Vue Router** for client-side routing.
 
-### Entry & Bootstrap
-
-- `index.html` — shell page with `<div id="app">`
-- `src/main.ts` — creates the Vue app, installs the router, mounts to `#app`
-- `src/App.vue` — root component rendering `<RouterView />`
-
 ### Routing (two-tier structure)
 
 Routes are split into two arrays that are concatenated at router creation time:
 
-1. **`staticRoutes`** (`src/router/static-routes.ts`) — layout-wrapped routes. The root path `/` uses `AppLayout.vue` as a wrapper with child routes (currently just `HomeView` at `""`). New feature routes that share the app shell should be added as children of `/` here.
+1. **`staticRoutes`** (`src/router/static-routes.ts`) — layout-wrapped routes. The root path `/` uses `AppLayout.vue` as a wrapper with child routes. New feature routes that share the app shell should be added as children of `/` here.
 
 2. **`constantRoutes`** (inline in `src/router/index.ts`) — standalone routes without the app layout. Currently holds `/sso` (SSO login). Use this for auth pages, error pages, or any route that should not render inside `AppLayout`.
 
 The router uses `createWebHistory` (HTML5 history mode).
-
-### Layout System
-
-- `src/layouts/AppLayout.vue` — the main application shell/layout component. Currently an empty template; intended to hold the app chrome (header, sidebar, footer) with a `<RouterView />` for nested child routes.
-
-### Path Aliases
-
-Defined in both `tsconfig.json` and `vite.config.js`:
-| Alias | Path |
-|-------|------|
-| `@/*` | `./src/*` |
-| `@views/*` | `./src/views/*` |
 
 ### Auto-Imports (Element Plus)
 

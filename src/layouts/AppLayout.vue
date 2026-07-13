@@ -39,8 +39,21 @@
           </el-breadcrumb>
         </div>
         <div class="header-right">
-          <el-icon class="user-icon"><UserFilled /></el-icon>
-          <span class="username">管理员</span>
+          <el-dropdown trigger="hover" @command="handleUserCommand">
+            <span class="user-dropdown-trigger">
+              <el-icon class="user-icon"><UserFilled /></el-icon>
+              <span class="username">管理员</span>
+              <el-icon class="arrow-icon"><ArrowDown /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="logout">
+                  <el-icon><SwitchButton /></el-icon>
+                  <span>退出登录</span>
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
         </div>
       </header>
 
@@ -54,17 +67,27 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import {
   OfficeBuilding,
   TrendCharts,
   Document,
   UserFilled,
+  ArrowDown,
+  SwitchButton,
 } from "@element-plus/icons-vue";
 
 const route = useRoute();
+const router = useRouter();
 const activeMenu = computed(() => route.path);
 const currentPageTitle = computed(() => (route.meta.title as string) ?? "");
+
+function handleUserCommand(command: string) {
+  if (command === "logout") {
+    // TODO: clear token / user state here
+    router.push("/sso");
+  }
+}
 </script>
 
 <style scoped>
@@ -146,7 +169,20 @@ const currentPageTitle = computed(() => (route.meta.title as string) ?? "");
 .header-right {
   display: flex;
   align-items: center;
+}
+
+.user-dropdown-trigger {
+  display: flex;
+  align-items: center;
   gap: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.user-dropdown-trigger:hover {
+  background-color: var(--el-fill-color-light);
 }
 
 .user-icon {
@@ -157,6 +193,16 @@ const currentPageTitle = computed(() => (route.meta.title as string) ?? "");
 .username {
   font-size: 14px;
   color: var(--el-text-color-primary);
+}
+
+.arrow-icon {
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+  transition: transform 0.2s;
+}
+
+.user-dropdown-trigger:hover .arrow-icon {
+  transform: rotate(180deg);
 }
 
 /* ---- Content ---- */
