@@ -3,14 +3,9 @@ import {
   createWebHistory,
   type RouteRecordRaw,
 } from "vue-router";
+import { staticRoutes } from "./static-routes";
 
-import HomeView from "@views/lift/HomeView.vue";
-
-const routes: RouteRecordRaw[] = [
-  {
-    path: "/",
-    component: HomeView,
-  },
+const constantRoutes: RouteRecordRaw[] = [
   {
     path: "/sso",
     component: () => import("@views/auth/SSOView.vue"),
@@ -19,9 +14,9 @@ const routes: RouteRecordRaw[] = [
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
+  routes: staticRoutes.concat(constantRoutes),
 });
 
-console.log(import.meta.env.BASE_URL);
-console.log(import.meta.env.DEV);
-console.log(import.meta.env.MODE);
+// console.log(import.meta.env.BASE_URL);
+// console.log(import.meta.env.DEV);
+// console.log(import.meta.env.MODE);
