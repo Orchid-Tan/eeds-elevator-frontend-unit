@@ -1,6 +1,3 @@
 <template>
-  <p>hello</p>
-  <main>
-    <RouterView />
-  </main>
+  <RouterView />
 </template>
