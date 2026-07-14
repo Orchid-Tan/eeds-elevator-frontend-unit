@@ -21,4 +21,12 @@ export default defineConfig({
       "@views": fileURLToPath(new URL("./src/views", import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      "/liftMaintenance": {
+        target: "http://116.117.128.28:8088",
+        changeOrigin: true,
+      },
+    },
+  },
 });
